@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>HairStyle — Emanuel Aloy</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#080808;--card:#151515;--gold:#e9b83f;--gold2:#ffd96a;--text:#fff;--muted:#aaa;--line:#2b2b2b;--green:#20c463}
+*{box-sizing:border-box}body{margin:0;background:#050505;color:var(--text);font-family:Arial,Helvetica,sans-serif}
+.app{max-width:520px;margin:auto;min-height:100vh;background:linear-gradient(#080808,#111);padding-bottom:84px}
+header{padding:22px 18px 10px;text-align:center;position:sticky;top:0;background:rgba(8,8,8,.94);backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid #191919}
+.logo{font-family:Georgia,serif;font-size:38px}.logo span{color:var(--gold);font-style:italic}.sub{font-size:12px;letter-spacing:3px;color:#ddd;margin-top:2px}.owner{color:var(--gold);font-style:italic;margin-top:6px}
+main{padding:16px}.hero{padding:22px;border:1px solid #3a2c0d;border-radius:24px;background:radial-gradient(circle at 80% 10%,#3a2808,transparent 40%),#151515;margin-bottom:16px}
+h1{font-size:28px;margin:0 0 8px}.gold{color:var(--gold)}.muted{color:var(--muted)}
+.btn{border:0;border-radius:14px;padding:14px 18px;font-weight:700;font-size:15px;cursor:pointer}.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111}.secondary{background:#191919;color:#fff;border:1px solid #3b3b3b}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{padding:18px 10px;text-align:center;background:#151515;border:1px solid #292929;border-radius:18px}.icon{font-size:27px;margin-bottom:8px}.quick b{font-size:13px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}.section-title h2{font-size:18px;margin:0}.cards{display:grid;gap:10px}.service,.promo,.info{background:#151515;border:1px solid #292929;border-radius:18px;padding:15px}.service{display:flex;gap:12px;align-items:center}.service .pic{width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,#4a3210,#222);display:grid;place-items:center;font-size:25px}.service-main{flex:1}.service h3{margin:0 0 5px;font-size:15px}.price{color:var(--gold);font-weight:800;white-space:nowrap}.promo{background:linear-gradient(135deg,#21112c,#151515);border-color:#56306a}.promo h3{margin:0 0 7px;color:#f19cff}.tag{display:inline-block;padding:5px 9px;border-radius:99px;background:#55237a;font-size:11px;margin-bottom:8px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;background:#101010;border-top:1px solid #292929;padding:8px 5px env(safe-area-inset-bottom);z-index:10}.nav{flex:1;background:none;border:0;color:#999;padding:7px 2px;font-size:11px}.nav.active{color:var(--gold)}.nav span{display:block;font-size:21px;margin-bottom:3px}
+.screen{display:none}.screen.active{display:block}.back{background:none;border:0;color:var(--gold);font-size:22px;cursor:pointer}
+.field{width:100%;padding:14px;background:#111;border:1px solid #333;color:#fff;border-radius:12px;margin:7px 0 12px}.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.time{padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:10px}.time.selected{background:var(--gold);color:#111;border-color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#222;border:1px solid #444;padding:12px 16px;border-radius:12px;display:none;z-index:20}
+a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">Hair<span>Style</span></div><div class="sub">PELUQUERÍA UNISEX</div><div class="owner">Emanuel Aloy · Estilista</div></header>
+
+<main>
+<section id="inicio" class="screen active">
+<div class="hero"><h1>¡Bienvenido/a! 👋</h1><p class="muted">Tu estilo, nuestra pasión ❤️</p><button class="btn primary" onclick="openBooking()">📅 Reservar turno</button></div>
+<div class="grid">
+<button class="quick" onclick="show('servicios')"><div class="icon">✂️</div><b>Servicios</b></button>
+<button class="quick" onclick="openBooking()"><div class="icon">📅</div><b>Turnos</b></button>
+<button class="quick" onclick="show('promos')"><div class="icon">🎁</div><b>Promociones</b></button>
+<button class="quick" onclick="show('galeria')"><div class="icon">📸</div><b>Galería</b></button>
+<button class="quick" onclick="show('ubicacion')"><div class="icon">📍</div><b>Ubicación</b></button>
+<a class="quick" href="https://wa.me/59892956314" target="_blank"><div class="icon">💬</div><b>WhatsApp</b></a>
+</div>
+<div class="section-title"><h2>Promo destacada ✨</h2></div>
+<div class="promo"><span class="tag">PROMO 24 HS</span><h3>Baños de Hidratación y Nutrición</h3><p class="muted">Dale vida y brillo a tu cabello.</p><strong class="price">$400</strong></div>
+</section>
+
+<section id="servicios" class="screen">
+<div class="section-title"><button class="back" onclick="show('inicio')">‹</button><h2>Servicios</h2><span></span></div>
+<div class="cards" id="serviceList"></div>
+</section>
+
+<section id="promos" class="screen">
+<div class="section-title"><button class="back" onclick="show('inicio')">‹</button><h2>Promociones</h2><span></span></div>
+<div class="cards">
+<div class="promo"><span class="tag">PROMO DESTACADA</span><h3>Baños de Hidratación y Nutrición</h3><p>A solo <b class="price">$400</b> · duración 24 hs.</p><button class="btn primary" onclick="openBooking('Baños de Hidratación y Nutrición')">Reservar</button></div>
+<div class="promo"><span class="tag">PROMO</span><h3>Coloración + corte de regalo</h3><p>A solo <b class="price">$650</b> · del 1 al 7 de cada mes.</p><button class="btn primary" onclick="openBooking('Coloración Global')">Reservar</button></div>
+<div class="promo"><span class="tag">PROMO</span><h3>Coloración + corte para caballero</h3><p>A solo <b class="price">$400</b>.</p><button class="btn primary" onclick="openBooking('Coloración + corte caballero')">Reservar</button></div>
+</div>
+</section>
+
+<section id="galeria" class="screen">
+<div class="section-title"><button class="back" onclick="show('inicio')">‹</button><h2>Galería</h2><span></span></div>
+<div class="grid">
+<div class="info">✨<br><b>Mechas / Balayage</b><p class="muted">Inspiración para tu próximo look.</p></div>
+<div class="info">🎨<br><b>Coloración</b><p class="muted">Colores y transformaciones.</p></div>
+<div class="info">💇<br><b>Cortes</b><p class="muted">Dama, caballero y niños.</p></div>
+<div class="info">💆<br><b>Alisados</b><p class="muted">Cabello liso, brillante y sin frizz.</p></div>
+</div>
+</section>
+
+<section id="ubicacion" class="screen">
+<div class="section-title"><button class="back" onclick="show('inicio')">‹</button><h2>Ubicación y contacto</h2><span></span></div>
+<div class="info"><h3>📍 HairStyle Peluquería Unisex</h3><p class="muted">Centro de Barrio N°2, Barrio López<br>Tacuarembó, Uruguay</p><a class="btn primary" style="display:inline-block" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Centro+de+Barrio+N2+Barrio+Lopez+Tacuarembo">Cómo llegar</a></div>
+<div class="info" style="margin-top:10px"><h3>📲 Contacto</h3><p>WhatsApp: <b>092 956 314</b></p><a class="btn primary" target="_blank" href="https://wa.me/59892956314">Escribir por WhatsApp</a></div>
+</section>
+
+<section id="turnos" class="screen">
+<div class="section-title"><button class="back" onclick="show('inicio')">‹</button><h2>Reservar turno</h2><span></span></div>
+<div id="bookingBox"></div>
+</section>
+
+<section id="perfil" class="screen">
+<div class="section-title"><button class="back" onclick="show('inicio')">‹</button><h2>Mi perfil</h2><span></span></div>
+<div class="info"><h3>👤 Mi perfil</h3><p class="muted">Tus datos y próximos turnos aparecerán aquí.</p><button class="btn secondary" onclick="toast('Próximamente: perfil de cliente')">Configurar perfil</button></div>
+</section>
+</main>
+
+<nav class="bottom">
+<button class="nav active" data-tab="inicio" onclick="show('inicio')"><span>⌂</span>Inicio</button>
+<button class="nav" data-tab="servicios" onclick="show('servicios')"><span>✂</span>Servicios</button>
+<button class="nav" data-tab="turnos" onclick="openBooking()"><span>▣</span>Turnos</button>
+<button class="nav" data-tab="promos" onclick="show('promos')"><span>◇</span>Promos</button>
+<button class="nav" data-tab="galeria" onclick="show('galeria')"><span>▧</span>Galería</button>
+<button class="nav" data-tab="perfil" onclick="show('perfil')"><span>♙</span>Perfil</button>
+</nav>
+<div id="toast" class="toast"></div>
+</div>
+<script>
+const services=[
+["Corte Unisex","Corte personalizado según tu estilo.","$250","✂️"],
+["Corte de barba","Perfilado y estilos de barba.","$200","🧔"],
+["Lavado + secado + plancha","Lavado, secado y planchado.","$600","💇"],
+["Hidratación Karseell Collagen","Tratamiento profundo que hidrata y devuelve brillo.","$700","💧"],
+["Coloración Global","Cambio de color completo con productos profesionales.","$1500","🎨"],
+["Claritos / Mechas","Iluminá tu look con mechas o reflejos.","Desde $1800","✨"],
+["Alisado Borikua","Cabello liso, sin frizz y con brillo intenso.","Desde $1000","〰️"],
+["Botox Capilar","Repara, nutre y revitaliza tu cabello.","$1300","🫙"],
+["Combo Peluquería","Corte + lavado + hidratación + secado + plancha.","$3000","🎁"]
+];
+document.getElementById('serviceList').innerHTML=services.map(s=>`<div class="service"><div class="pic">${s[3]}</div><div class="service-main"><h3>${s[0]}</h3><div class="muted">${s[1]}</div></div><div class="price">${s[2]}</div></div>`).join('');
+
+function show(id){
+ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openBooking(pre=''){
+ show('turnos');
+ const opts=services.map(s=>`<option ${pre===s[0]?'selected':''}>${s[0]} — ${s[2]}</option>`).join('');
+ document.getElementById('bookingBox').innerHTML=`
+ <div class="info"><label>1. Elegí tu servicio</label><select id="bservice" class="field">${opts}</select>
+ <label>2. Elegí la fecha</label><input id="bdate" class="field" type="date" min="${new Date().toISOString().split('T')[0]}">
+ <label>3. Elegí el horario</label><div class="times">${['09:00','10:00','11:00','15:00','16:00','17:00','18:00','19:00','20:00'].map(t=>`<button class="time" onclick="pickTime(this,'${t}')">${t}</button>`).join('')}</div>
+ <input id="bname" class="field" placeholder="Nombre y apellido">
+ <input id="bphone" class="field" placeholder="WhatsApp / teléfono" value="092 956 314">
+ <button class="btn primary" style="width:100%" onclick="confirmBooking()">Confirmar turno</button></div>`;
+}
+let chosenTime='';
+function pickTime(el,t){document.querySelectorAll('.time').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');chosenTime=t}
+function confirmBooking(){
+ const d=document.getElementById('bdate').value,n=document.getElementById('bname').value.trim(),s=document.getElementById('bservice').value;
+ if(!d||!chosenTime||!n){toast('Completá nombre, fecha y horario');return}
+ const msg=`Hola Emanuel! Quiero reservar un turno en HairStyle.%0A%0AServicio: ${encodeURIComponent(s)}%0ANombre: ${encodeURIComponent(n)}%0AFecha: ${d}%0AHorario: ${chosenTime}`;
+ toast('¡Solicitud preparada! Se abrirá WhatsApp.');
+ setTimeout(()=>window.open('https://wa.me/59892956314?text='+msg,'_blank'),600);
+}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2600)}
+</script>
+</body></html>
